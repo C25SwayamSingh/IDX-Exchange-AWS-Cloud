@@ -1,0 +1,28 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0, "y": 0, "width": 12, "height": 6,
+      "properties": {
+        "metrics": [["AWS/ECS", "CPUUtilization", "ServiceName", "property-api-service", "ClusterName", "training-cluster"]],
+        "period": 60,
+        "stat": "Average",
+        "region": "us-east-2",
+        "view": "timeSeries",
+        "title": "ECS CPU Utilization"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12, "y": 0, "width": 12, "height": 6,
+      "properties": {
+        "metrics": [["AWS/ECS", "MemoryUtilization", "ServiceName", "property-api-service", "ClusterName", "training-cluster"]],
+        "period": 60,
+        "stat": "Average",
+        "region": "us-east-2",
+        "view": "timeSeries",
+        "title": "ECS Memory Utilization"
+      }
+    }
+  ]
+}

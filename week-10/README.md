@@ -16,3 +16,14 @@ Step 69 of the handbook: change `/health` in `propertylite/app.py` to return a v
 
 ## Debug Lab 10.2, in my own words
 If the run fails at `configure-aws-credentials` with "Not authorized to perform sts:AssumeRoleWithWebIdentity", check GitHub first: `permissions: { id-token: write }` must be set on the job itself, not only at the top of the file, because job permissions don't inherit. Then check AWS: the trust policy's `sub` condition must match the repo path exactly, and the audience must be `sts.amazonaws.com` on both sides. The workflow here declares permissions at both levels on purpose.
+
+## What happened on my account
+The first run (Dec 1) failed at `configure-aws-credentials` with "Not authorized to perform sts:AssumeRoleWithWebIdentity", because it fired before the identity provider and role were finished. On Dec 17 I worked through Debug Lab 10.2 from the CLI and confirmed every setting:
+- The OIDC provider exists at `arn:aws:iam::941791593288:oidc-provider/token.actions.githubusercontent.com` with client ID `sts.amazonaws.com`.
+- The role's trust policy matches `trust-policy.json` exactly: audience `sts.amazonaws.com`, subject `repo:C25SwayamSingh/IDX-Exchange-AWS-Cloud:*`, which is the repo's exact name on GitHub.
+- The workflow sets `id-token: write` at both the workflow and job level.
+- The role has `AmazonECS_FullAccess` and `AmazonEC2ContainerRegistryPowerUser` attached.
+
+Two more re-runs still failed with the same error. With the GitHub side and the IAM side both verified, the remaining blocker is above the account: this account sits in an AWS Organization with managed service control policies (region lock to us-east-2, spend-limit guardrails, a managed security policy) that I am not allowed to edit, and web identity federation is being refused there. In a normal account this exact setup is the standard working pattern.
+
+So I shipped version 1.1 by doing the pipeline's three steps by hand from my laptop: log in to ECR, `docker build --platform linux/amd64` and push the image, then `aws ecs update-service --force-new-deployment`. After the rollout, the Fargate task's `/health` returned `{"status":"ok","version":"1.1"}`, which proves the new code from `app.py` is what is running.
