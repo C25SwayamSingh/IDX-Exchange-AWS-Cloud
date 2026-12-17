@@ -1,0 +1,7 @@
+{
+  "Properties": [
+    {"PutRequest": {"Item": {"L_ListingID": {"S": "R100234"}, "L_City": {"S": "Sacramento"}, "L_Keyword2": {"S": "3"}, "LM_Dec_3": {"S": "2.0"}, "LM_Int2_3": {"S": "1450"}, "L_SystemPrice": {"S": "450000"}, "L_Status": {"S": "Active"}}}},
+    {"PutRequest": {"Item": {"L_ListingID": {"S": "R100235"}, "L_City": {"S": "Fresno"}, "L_Keyword2": {"S": "4"}, "LM_Dec_3": {"S": "2.5"}, "LM_Int2_3": {"S": "1900"}, "L_SystemPrice": {"S": "395000"}, "L_Status": {"S": "Active"}}}},
+    {"PutRequest": {"Item": {"L_ListingID": {"S": "R100236"}, "L_City": {"S": "Sacramento"}, "L_Keyword2": {"S": "2"}, "LM_Dec_3": {"S": "1.0"}, "LM_Int2_3": {"S": "900"}, "L_SystemPrice": {"S": "299000"}, "L_Status": {"S": "Pending"}}}}
+  ]
+}
