@@ -8,7 +8,7 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-VERSION = "2.0"
+VERSION = "2.1"
 DATA_PATH = os.environ.get("PROPERTY_DATA_PATH", "rets_property_sample.csv")
 
 # When the app runs on AWS, ECS fills in these two settings. When I run it on my laptop they are empty, so the app reads the CSV like it did before.
