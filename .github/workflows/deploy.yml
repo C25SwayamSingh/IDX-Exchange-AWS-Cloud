@@ -12,7 +12,7 @@ permissions:
 
 env:
   AWS_REGION: us-east-2
-  ECR_REPO: 941791593288.dkr.ecr.us-east-2.amazonaws.com/property-api
+  ECR_REPO: 941791593288.dkr.ecr.us-east-2.amazonaws.com/propertylite
 
 jobs:
   deploy:
@@ -35,4 +35,4 @@ jobs:
           docker tag property-api:latest $ECR_REPO:latest
           docker push $ECR_REPO:latest
       - name: Roll out new version on ECS
-        run: aws ecs update-service --cluster training-cluster --service property-api-service --force-new-deployment
+        run: aws ecs update-service --cluster propertylite-cluster --service propertylite-svc --force-new-deployment

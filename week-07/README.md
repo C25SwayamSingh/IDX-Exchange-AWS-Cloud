@@ -25,6 +25,7 @@ The Lambda's role can do exactly two things: write its own logs (`AWSLambdaBasic
 
 ## Changes from the handbook
 - Region is us-east-2, the only region my account's organization allows.
+- The handbook says to reload rows from a cleaned rets_property table. I loaded the three sample listings from `propertylite/rets_property_sample.csv` instead (`items.json`).
 - The handbook's handler calls `json.dumps` on the DynamoDB item directly. DynamoDB returns numbers as Python `Decimal`, which `json.dumps` cannot serialize, so that version returns a 500 as soon as an item has a number field. I store every field as a string (matching what PropertyLite returns from the CSV) and also pass `default=str`, so it can never fail that way.
 - The handler returns a 404 for a missing listing, matching `app.py`, instead of a 200 with an empty body.
 

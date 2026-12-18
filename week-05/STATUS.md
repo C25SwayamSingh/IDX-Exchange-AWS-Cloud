@@ -1,4 +1,9 @@
-# Week 5 Status (Nov 10, 2026)
+# Week 5 Status
+
+## Update (Nov 17, 2026)
+Lab 5.2 is done: on Nov 10, SSH from my laptop through the bastion to the private instance worked (`bastion-test.png`). On Nov 17 I terminated the bastion and the private instance and deleted the NAT gateway.
+
+## Status as of Nov 10, 2026
 
 ## Done
 - Lab 5.1: created `training-vpc` (10.0.0.0/16) in us-east-2 with the "VPC and more" wizard: 2 AZs, 2 public subnets, 2 private subnets, 1 NAT gateway (single AZ), Internet Gateway, and route tables. Created Oct 27.

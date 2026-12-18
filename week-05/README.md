@@ -18,4 +18,4 @@ Security groups are stateful and attached to instances: if an inbound request is
 If the private instance cannot reach the internet, the usual cause is that the private subnet was never associated with the route table that has the NAT route. "Private" is not a property a subnet inherits; routing is explicit, so the fix is VPC → Route tables → the private route table → Subnet associations → add the private subnet.
 
 ## Cleanup
-Terminated both instances, deleted the NAT Gateway, released its Elastic IP, then deleted the VPC (which removed the subnets and route tables). The NAT Gateway bills about $0.045 per hour plus the Elastic IP, so it was torn down the same day.
+The cleanup order is: terminate both instances, delete the NAT gateway, release its Elastic IP, then delete the VPC. I didn't do it right away. The NAT gateway, which bills about $0.045 an hour, ran for about three weeks before I terminated the instances and deleted it on Nov 17. That mistake is the cost lesson in `week-11/README.md`.

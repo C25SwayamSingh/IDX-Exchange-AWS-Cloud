@@ -28,9 +28,12 @@ aws dynamodb put-item --table-name Properties \
 aws dynamodb get-item --table-name Properties \
   --key '{"L_ListingID": {"S": "R100234"}}'
 ```
-The handbook asks for a row from the cleaned `rets_property` table from Lab 4.2. Because Lab 4.2 is blocked, this uses the matching row from the Week 0 sample data.
+The handbook asks for a row from the cleaned `rets_property` table from Lab 4.2. Because Lab 4.2 isn't done, this uses the matching row from the Week 0 sample data.
 
-## Lab 4.2: RDS MySQL (blocked)
+## Lab 4.2: RDS MySQL (not done)
+Update (Dec 17, 2026): the EC2 block was solved in Week 3 by moving to us-east-2, but I never came back to this lab, so it is still not done. The rest of the project uses DynamoDB as its database.
+
+Original note:
 Lab 4.2 imports `rets_property.sql` into RDS from an EC2 instance in the same VPC, and this account can't launch EC2 yet (see `week-03/STATUS.md`). I'm holding off on creating the RDS instance until I can connect to it, because RDS bills by the hour while it runs.
 
 The raw `rets_property.sql` contains real agents' names, emails, and phone numbers. It stays out of this repo, and the PII columns get dropped right after import (handbook step 44).

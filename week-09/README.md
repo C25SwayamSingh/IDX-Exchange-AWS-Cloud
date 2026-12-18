@@ -9,7 +9,7 @@ Packages the Week 0 PropertyLite app into a Docker image, pushes it to ECR, and 
 - Added a CloudWatch log group so the container's output is visible (the Debug Lab 9.2 first step).
 
 ## Files
-- `../propertylite/Dockerfile`: the image. `python:3.12-slim`, installs Flask from `requirements.txt`, copies `app.py` and the sample CSV, exposes 8080.
+- `../propertylite/Dockerfile`: the image. `python:3.12-slim`, installs the packages in `requirements.txt`, copies `app.py` and the sample CSV, exposes 8080. (In Week 9 it ran the app with `python3 app.py`; the capstone later added boto3 and gunicorn.)
 - `main.tf`: ECR is created with the CLI (see below); Terraform manages the cluster, execution role, task definition, security group, log group, and service.
 - `task-definition.json`: exported from AWS after apply.
 

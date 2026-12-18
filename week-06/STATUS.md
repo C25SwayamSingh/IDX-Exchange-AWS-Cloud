@@ -15,7 +15,7 @@ All in us-east-2, using the default VPC. The Week 5 training-vpc and its NAT gat
 The curl hung even though both targets were healthy. The target group was fine; the problem was the ALB's own security group (`alb-sg`), which had been created with no inbound rules, so nothing could reach the load balancer on port 80. Adding one inbound rule (TCP 80 from 0.0.0.0/0) fixed it instantly. Lesson: "internet-facing" only means the ALB has a public address. It still needs an explicit inbound rule like any other network peer.
 
 ## Lab 6.2: self-healing test
-Terminated one of the two ASG instances by hand. The ASG detected the missing capacity and launched a replacement within about two minutes, keeping desired capacity at 2. Screenshot in this folder.
+Terminated one of the two ASG instances by hand. The ASG detected the missing capacity and launched a replacement within about two minutes, keeping desired capacity at 2.
 
 ## Cleanup
 Delete the ASG (which terminates its instances), then the ALB, then the target group, then the launch template:
