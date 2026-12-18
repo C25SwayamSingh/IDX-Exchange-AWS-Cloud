@@ -1,6 +1,7 @@
 #!/bin/bash
-# Week 11, Lab 11.1: CloudWatch dashboard, SNS topic, and a CPU alarm for the Fargate service.
-# Run from the repo root:  bash week-11/setup.sh you@example.com
+# Week 11, Lab 11.1: this makes a CloudWatch dashboard, an SNS topic for email alerts, and a CPU alarm
+# for my Fargate service.
+# How to run it from the repo folder:  bash week-11/setup.sh you@example.com
 set -e
 export AWS_PAGER=""
 EMAIL="$1"

@@ -1,7 +1,7 @@
 #!/bin/bash
-# Week 7: PropertyLite's get_property route as API Gateway -> Lambda -> DynamoDB (Lab 7.1),
-# plus an SQS queue with a dead-letter queue (Lab 7.2).
-# Run from the repo root:  bash week-07/deploy.sh
+# Week 7: this sets up the get_property route from PropertyLite as API Gateway -> Lambda -> DynamoDB (Lab 7.1).
+# It also makes an SQS queue with a dead-letter queue (Lab 7.2).
+# How to run it from the repo folder:  bash week-07/deploy.sh
 set -e
 export AWS_PAGER=""
 REGION=us-east-2
