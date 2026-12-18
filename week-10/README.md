@@ -1,7 +1,7 @@
 # Week 10: CI/CD with GitHub Actions and OIDC
 
 ## What this does
-Every push to `main` that touches `propertylite/` triggers `.github/workflows/deploy.yml`. The workflow checks out the repo, assumes an AWS role, rebuilds the Docker image, pushes it to ECR, and forces the ECS service from Week 9 to roll out the new version. That's how it's designed to work. On my account the run fails at the AWS login step, which is covered below.
+Every push to `main` that touches `propertylite/` triggers `.github/workflows/deploy.yml`. The workflow checks out the repo, assumes an AWS role, rebuilds the Docker image, pushes it to ECR, and forces the ECS service from Week 9 to roll out the new version. That's how it's designed to work. On my account the run fails at the AWS login step, which is covered below. For the capstone I pointed this same workflow at the capstone's ECR repo, cluster and service, and its run on Dec 17 failed at the same login step.
 
 ## Why OIDC instead of access keys
 The old way is to create an IAM user, generate an access key, and paste it into GitHub as a secret. That key is long-lived: it works until someone rotates it, it sits in a third party's storage, and if the repo or a GitHub account is compromised it is usable from anywhere. With OIDC there is no stored key. Each run, GitHub issues a short-lived signed token that says which repo and branch it came from. AWS checks that token against the role's trust policy, which only accepts `repo:C25SwayamSingh/IDX-Exchange-AWS-Cloud:*`, and hands back temporary credentials that expire within the hour. A leaked token from one run is useless minutes later, and nothing in GitHub can be copied out and reused.

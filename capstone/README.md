@@ -81,7 +81,7 @@ The app has an admin endpoint, `/admin/config`, protected by an API key.
 - Note: because Terraform generates the key, it also sits in `terraform.tfstate`. That file is git-ignored here; in production, state belongs in an encrypted S3 bucket with locking.
 
 ## Delivery
-The GitHub Actions workflow from Week 10 is built to log in with OIDC (no AWS keys stored in GitHub), build the image, push it to ECR and redeploy the ECS service. On my account its OIDC login to AWS still fails after every setting checked out, most likely because of my organization's policies (debugged in `../week-10/README.md`), so `deploy.sh` runs the same build, push and rollout from my laptop.
+The GitHub Actions workflow from Week 10 is built to log in with OIDC (no AWS keys stored in GitHub), build the image, push it to ECR and redeploy the ECS service. On my account its OIDC login to AWS still fails after every setting checked out, most likely because of my organization's policies (debugged in `../week-10/README.md`), so `deploy.sh` runs the same build, push and rollout from my laptop. The workflow file now points at the capstone's ECR repo, cluster and service, and its run on Dec 17 failed at the same login step.
 
 Each rollout is a rolling deployment with `minimum_healthy_percent = 100`: new tasks start next to the old ones, must pass `/health` before they get traffic, and only then do the old tasks drain. A deployment circuit breaker rolls back automatically if a new version never becomes healthy. `deploy.sh` hits the load balancer every 2 seconds during the rollout and logs how many requests failed.
 
@@ -92,6 +92,10 @@ Each rollout is a rolling deployment with `minimum_healthy_percent = 100`: new t
   - `propertylite-cpu-high`: average CPU above 70% for 2 minutes
   - `propertylite-capacity-degraded`: fewer than 2 healthy targets
   - `propertylite-5xx-errors`: more than 5 server errors in a minute
+
+Screenshot: [`dashboard.png`](dashboard.png) shows the dashboard after my rehearsal. The jump to 4 healthy targets is the rehearsal deploy, when ECS ran the new copies next to the old ones before it stopped the old ones. The drill's half-minute dip to 1 healthy target did not register in the one-minute numbers, so the capacity alarm did not go off during the rehearsal.
+
+To test the email path, I forced the alarm once with `aws cloudwatch set-alarm-state`. [`alarm-email.png`](alarm-email.png) is the ALARM email SNS sent. About a minute later the alarm checked the real numbers, saw 2 healthy targets, and sent the OK email in [`alarm-ok-email.png`](alarm-ok-email.png).
 
 ## Setup and teardown
 Requirements: Terraform 1.5+, Docker Desktop running, and the AWS CLI configured for us-east-2.
