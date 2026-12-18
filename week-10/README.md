@@ -1,7 +1,7 @@
 # Week 10: CI/CD with GitHub Actions and OIDC
 
 ## What this does
-Every push to `main` that touches `propertylite/` triggers `.github/workflows/deploy.yml`. The workflow checks out the repo, assumes an AWS role, rebuilds the Docker image, pushes it to ECR, and forces the ECS service from Week 9 to roll out the new version. That's how it's designed to work. On my account the run fails at the AWS login step, which is covered below. For the capstone I pointed this same workflow at the capstone's ECR repo, cluster and service, and its run on Dec 17 failed at the same login step.
+Every push to `main` that touches `propertylite/` triggers `.github/workflows/deploy.yml`. The workflow checks out the repo, assumes an AWS role, rebuilds the Docker image, pushes it to ECR, and forces the ECS service from Week 9 to roll out the new version. That's how it's designed to work. On my account the run fails at the AWS login step, which is covered below. For the capstone I pointed this same workflow at the capstone's ECR repo, cluster and service, and its latest run failed at the same login step.
 
 ## Why OIDC instead of access keys
 The old way is to create an IAM user, generate an access key, and paste it into GitHub as a secret. That key is long-lived: it works until someone rotates it, it sits in a third party's storage, and if the repo or a GitHub account is compromised it is usable from anywhere. With OIDC there is no stored key. Each run, GitHub issues a short-lived signed token that says which repo and branch it came from. AWS checks that token against the role's trust policy, which only accepts `repo:C25SwayamSingh/IDX-Exchange-AWS-Cloud:*`, and hands back temporary credentials that expire within the hour. A leaked token from one run is useless minutes later, and nothing in GitHub can be copied out and reused.
@@ -18,7 +18,7 @@ Step 69 of the handbook: change `/health` in `propertylite/app.py` to return a v
 If the run fails at `configure-aws-credentials` with "Not authorized to perform sts:AssumeRoleWithWebIdentity", check GitHub first: the job must get `id-token: write`. The handbook's top suspect is declaring it only at the top of the file. GitHub does apply top-level permissions to every job, but a job with its own `permissions` block replaces them, so declaring it on the job itself is the safe habit. Then check AWS: the trust policy's `sub` condition must match the repo path exactly, and the audience must be `sts.amazonaws.com` on both sides. The workflow here declares permissions at both levels on purpose.
 
 ## What happened on my account
-The first run (Dec 1) failed at `configure-aws-credentials` with "Not authorized to perform sts:AssumeRoleWithWebIdentity". It fired while I was still creating the identity provider and role, so on Dec 17 I worked through Debug Lab 10.2 from the CLI and confirmed every setting:
+The first run (Dec 1) failed at `configure-aws-credentials` with "Not authorized to perform sts:AssumeRoleWithWebIdentity". It fired while I was still creating the identity provider and role, so I later worked through Debug Lab 10.2 from the CLI and confirmed every setting:
 - The OIDC provider exists at `arn:aws:iam::941791593288:oidc-provider/token.actions.githubusercontent.com` with client ID `sts.amazonaws.com`.
 - The role's trust policy matches `trust-policy.json` exactly: audience `sts.amazonaws.com`, subject `repo:C25SwayamSingh/IDX-Exchange-AWS-Cloud:*`, which is the repo's exact name on GitHub.
 - The workflow sets `id-token: write` at both the workflow and job level.

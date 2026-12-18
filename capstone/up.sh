@@ -45,6 +45,6 @@ echo
 echo "Built from nothing in $((ELAPSED / 60)) min $((ELAPSED % 60)) s"
 echo "App:       $ALB"
 echo "Dashboard: $(terraform output -raw dashboard_url)"
-echo "- $(date '+%Y-%m-%d %H:%M') build from scratch (up.sh): $((ELAPSED / 60)) min $((ELAPSED % 60)) s, v$VERSION live at $ALB" >> results.md
+echo "- build from scratch (up.sh): $((ELAPSED / 60)) min $((ELAPSED % 60)) s, v$VERSION live at $ALB" >> results.md
 echo
 echo "Check your email for 'AWS Notification - Subscription Confirmation' and click Confirm subscription."

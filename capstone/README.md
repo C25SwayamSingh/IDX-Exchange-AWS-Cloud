@@ -2,7 +2,7 @@
 
 This folder brings the core pieces from Weeks 1 to 11 together into one production environment for PropertyLite, defined entirely in Terraform. One command builds it from nothing and one command tears it down.
 
-**Recorded walkthrough:** my final presentation video for IDX Exchange, submitted Dec 17, 2026.
+**Recorded walkthrough:** my final presentation video for IDX Exchange.
 
 ## Architecture
 
@@ -81,7 +81,7 @@ The app has an admin endpoint, `/admin/config`, protected by an API key.
 - Note: because Terraform generates the key, it also sits in `terraform.tfstate`. That file is git-ignored here; in production, state belongs in an encrypted S3 bucket with locking.
 
 ## Delivery
-The GitHub Actions workflow from Week 10 is built to log in with OIDC (no AWS keys stored in GitHub), build the image, push it to ECR and redeploy the ECS service. On my account its OIDC login to AWS still fails after every setting checked out, most likely because of my organization's policies (debugged in `../week-10/README.md`), so `deploy.sh` runs the same build, push and rollout from my laptop. The workflow file now points at the capstone's ECR repo, cluster and service, and its run on Dec 17 failed at the same login step.
+The GitHub Actions workflow from Week 10 is built to log in with OIDC (no AWS keys stored in GitHub), build the image, push it to ECR and redeploy the ECS service. On my account its OIDC login to AWS still fails after every setting checked out, most likely because of my organization's policies (debugged in `../week-10/README.md`), so `deploy.sh` runs the same build, push and rollout from my laptop. The workflow file now points at the capstone's ECR repo, cluster and service, and its latest run failed at the same login step.
 
 Each rollout is a rolling deployment with `minimum_healthy_percent = 100`: new tasks start next to the old ones, must pass `/health` before they get traffic, and only then do the old tasks drain. A deployment circuit breaker rolls back automatically if a new version never becomes healthy. `deploy.sh` hits the load balancer every 2 seconds during the rollout and logs how many requests failed.
 

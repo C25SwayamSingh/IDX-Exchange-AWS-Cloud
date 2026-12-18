@@ -24,4 +24,4 @@ IMG_SETTINGS=$(docker image inspect --format '{{json .Config.Env}}' "$REPO:lates
 case "$IMG_SETTINGS" in *API_KEY*) IN_SETTINGS="yes" ;; *) IN_SETTINGS="no" ;; esac
 IN_CODE=$(docker run --rm --platform linux/amd64 --entrypoint sh "$REPO:latest" -c 'grep -rlF -- "$1" /app | wc -l' sh "$KEY" | tr -d ' ')
 echo "== 5. Is the key inside the image? In its settings: $IN_SETTINGS. Files in /app that contain it: $IN_CODE."
-echo "- $(date '+%Y-%m-%d %H:%M') secrets demo (secrets-demo.sh): no key 401, wrong key 401, key from Secrets Manager 200, key in image settings: $IN_SETTINGS, files in /app with the key: $IN_CODE" >> results.md
+echo "- secrets demo (secrets-demo.sh): no key 401, wrong key 401, key from Secrets Manager 200, key in image settings: $IN_SETTINGS, files in /app with the key: $IN_CODE" >> results.md

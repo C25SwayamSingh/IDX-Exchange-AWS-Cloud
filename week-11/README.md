@@ -13,14 +13,14 @@ aws cloudwatch set-alarm-state --alarm-name high-cpu-property-api --state-value 
 The alarm flipped to ALARM and the email arrived within a minute (`alarm-email.png`).
 
 ## Lab 11.2: cost review
-Cost Explorer, last 7 days (Dec 11 to 17), daily, grouped by service, with credits excluded (`cost-explorer.png`). With credits included, every day shows $0.00, because my credits cover the bill. Excluding them shows what the usage actually cost: $13.61 for the week, about $1.94 a day.
+Cost Explorer, last 7 days, daily, grouped by service, with credits excluded (`cost-explorer.png`). With credits included, every day shows $0.00, because my credits cover the bill. Excluding them shows what the usage actually cost: $13.61 for the week, about $1.94 a day.
 
 My top 3 cost drivers:
 1. **VPC, about $0.72 a day.** This line is mostly AWS's charge for public IPv4 addresses, $0.005 an hour for each one. The public addresses came from resources I left running, like the Week 6 load balancer, its two instances, and the Week 9 Fargate task.
 2. **Elastic Load Balancing, about $0.54 a day.** The Week 6 load balancer bills by the hour whether or not anyone uses it.
 3. **EC2 instances, about $0.50 a day.** The Week 6 Auto Scaling group kept two instances running around the clock.
 
-Next was ECS at about $0.30 a day for the Week 9 Fargate task. All four were lab resources I left running after the labs were finished. On Dec 17 I deleted the Week 6 load balancer and Auto Scaling group and destroyed the Week 9 service.
+Next was ECS at about $0.30 a day for the Week 9 Fargate task. All four were lab resources I left running after the labs were finished. I then deleted the Week 6 load balancer and Auto Scaling group and destroyed the Week 9 service.
 
 This is the same mistake I made in November, when the Week 5 NAT gateway stayed up for about three weeks and November's bill came to $53.66. The fix is the weekly habit the handbook asks for: tear everything down at the end of each session and check the billing page before closing the laptop. The capstone makes that one command (`bash capstone/down.sh`).
 

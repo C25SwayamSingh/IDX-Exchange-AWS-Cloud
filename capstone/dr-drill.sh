@@ -61,4 +61,4 @@ echo
 echo "Requests sent during the drill: $REQ   Failed: $FAIL"
 echo "Answered from the other zone: $FROM_OTHER   Answered from $AZ (the stopped task before it drained, or its replacement): $FROM_LOST"
 echo "Full capacity ($DESIRED healthy tasks) restored after ${BACK_AT} s"
-echo "- $(date '+%Y-%m-%d %H:%M') DR drill (dr-drill.sh): lost $AZ; $REQ requests during the drill, $FAIL failed; back to $DESIRED healthy tasks after ${BACK_AT} s" >> results.md
+echo "- DR drill (dr-drill.sh): lost $AZ; $REQ requests during the drill, $FAIL failed; back to $DESIRED healthy tasks after ${BACK_AT} s" >> results.md

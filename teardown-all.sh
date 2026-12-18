@@ -32,7 +32,7 @@ run aws dynamodb delete-table --table-name Properties
 echo "== Week 9 image repository"
 run aws ecr delete-repository --repository-name property-api --force
 
-echo "== Week 6 leftovers (the Auto Scaling group and load balancer were deleted Dec 17)"
+echo "== Week 6 leftovers (the Auto Scaling group and load balancer were already deleted)"
 TG=$(aws elbv2 describe-target-groups --names property-api-tg --query 'TargetGroups[0].TargetGroupArn' --output text 2>/dev/null)
 if [ -n "$TG" ] && [ "$TG" != "None" ]; then run aws elbv2 delete-target-group --target-group-arn "$TG"; fi
 run aws ec2 delete-launch-template --launch-template-name property-api-template

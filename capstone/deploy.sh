@@ -50,4 +50,4 @@ for i in 1 2 3 4; do printf '%s\n' "$(curl -s "$ALB/health")"; done
 echo
 echo "Rollout took $ELAPSED s. Requests during the rollout: $REQ, failed: $FAIL"
 echo "Answered by the old version: $OLD   Answered by v$VERSION: $NEW"
-echo "- $(date '+%Y-%m-%d %H:%M') deploy of v$VERSION (deploy.sh): rollout $STATE in $ELAPSED s, $REQ requests during rollout, $FAIL failed" >> results.md
+echo "- deploy of v$VERSION (deploy.sh): rollout $STATE in $ELAPSED s, $REQ requests during rollout, $FAIL failed" >> results.md
